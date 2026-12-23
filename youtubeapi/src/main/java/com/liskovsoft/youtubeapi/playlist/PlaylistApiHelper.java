@@ -47,14 +47,18 @@ public class PlaylistApiHelper {
         return PostDataHelper.createQueryTV(queryTemplate);
     }
 
+    /**
+     * NEWTUBE(playlist-client): create and delete go out as TV_KIDS. With the TV sign-in YouTube
+     * answers HTTP 400 to WEB ("invalid argument") and to TV ("Precondition check failed").
+     */
     public static String getCreatePlaylistQuery(String playlistName, String videoId) {
         String queryTemplate = videoId == null ?
                 String.format(CREATE_PLAYLIST_QUERY, playlistName) : String.format(CREATE_PLAYLIST_AND_ADD_QUERY, playlistName, videoId);
-        return PostDataHelper.createQueryWeb(queryTemplate);
+        return PostDataHelper.createQueryKids(queryTemplate);
     }
 
     public static String getRemovePlaylistQuery(String playlistName) {
         String queryTemplate = String.format(DELETE_PLAYLIST_QUERY, playlistName);
-        return PostDataHelper.createQueryWeb(queryTemplate);
+        return PostDataHelper.createQueryKids(queryTemplate);
     }
 }
